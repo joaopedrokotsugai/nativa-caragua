@@ -12,6 +12,7 @@ import Login from "../pages/Login";
 import Perfil from "../pages/Perfil";
 import Termos from "../pages/Termos";
 import Privacidade from "../pages/Privacidade";
+import Natureza from "../pages/Natureza";
 import NotFound from "../pages/Notfound";
 import ProtectedRoute from "./ProtectedRoute";
 
@@ -21,6 +22,7 @@ function AppRoutes() {
       {/* Páginas do site: com header e footer */}
       <Route element={<MainLayout />}>
         <Route path="/" element={<Home />} />
+        <Route path="/natureza/:slug" element={<Natureza />} />
         <Route path="/problemas" element={<Problemas />} />
         <Route path="/campanhas" element={<Campanhas />} />
         <Route path="/projetos" element={<Projetos />} />
@@ -36,7 +38,7 @@ function AppRoutes() {
       <Route element={<AuthLayout />}>
         <Route path="/login" element={<Login />} />
 
-      {/* Rotas protegidas: requer autenticação */}
+        {/* Rotas protegidas: requer autenticação */}
         <Route element={<ProtectedRoute />}>
           <Route path="/perfil" element={<Perfil />} />
         </Route>
