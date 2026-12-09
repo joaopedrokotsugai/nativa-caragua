@@ -10,7 +10,8 @@ const TIPOS_PERMITIDOS = {
 const TAMANHO_MAXIMO = 5 * 1024 * 1024;
 
 export async function registrarDenuncia({
-  titulo,
+  tipoOcorrencia,
+  dataOcorrencia,
   local,
   descricao,
   imagem,
@@ -38,6 +39,7 @@ export async function registrarDenuncia({
     }
 
     const extensao = TIPOS_PERMITIDOS[imagem.type];
+
     caminhoImagem = `${usuario.id}/${crypto.randomUUID()}.${extensao}`;
 
     const { error: uploadErro } = await supabase.storage
@@ -54,7 +56,13 @@ export async function registrarDenuncia({
     .from("denuncias")
     .insert({
       id_usuario: usuario.id,
-      titulo,
+
+      // Mantido para compatibilidade com a estrutura anterior.
+      titulo: tipoOcorrencia,
+
+      tipo_ocorrencia: tipoOcorrencia,
+      data_ocorrencia: dataOcorrencia || null,
+
       local,
       descricao,
       imagem: caminhoImagem,

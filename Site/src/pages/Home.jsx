@@ -42,14 +42,14 @@ const atitudes = [
 const acoes = [
   {
     titulo: "Conheça as iniciativas",
-    texto: "Entenda as causas e descubra os projetos ambientais.",
-    link: "/projetos",
-    chamada: "Ver projetos",
+    texto: "Entenda as causas e descubra como cada projeto contribui para a preservação da natureza.",
+    link: "/campanhas",
+    chamada: "Ver campanhas",
   },
   {
     titulo: "Apoie uma causa",
     texto: "Escolha um projeto e uma contribuição que faça sentido para você.",
-    link: "/doacao",
+    link: "/projetos",
     chamada: "Como contribuir",
   },
   {
@@ -424,7 +424,7 @@ function Home() {
               {confirmado
                 ? `Você escolheu ${selecionadas.length} ${selecionadas.length === 1 ? "atitude" : "atitudes"
                 }. Leve esse compromisso para o seu dia a dia.`
-                : "Suas escolhas ficam apenas nesta visita, sem necessidade de cadastro."}
+                : "Siga um compromisso que deseja praticar"}
             </p>
 
           </div>

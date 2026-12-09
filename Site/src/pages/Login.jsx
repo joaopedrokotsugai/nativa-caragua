@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { ErroForm } from "../components/Feedback";
@@ -16,13 +17,14 @@ import { usePageTitle } from "../lib/usePageTitle";
 function IconInput({ icon: Icon, id, label, ...props }) {
   return (
     <div className="relative">
-      <Icon className="pointer-events-none absolute left-3 top-1/2 size-6 -translate-y-1/2 text-black" />
+      <Icon className="pointer-events-none absolute left-3 top-1/2 size-6 -translate-y-1/2 text-[#203F32]" />
+
       <input
         id={id}
         name={id}
         aria-label={label}
         placeholder={label}
-        className="w-full rounded-lg bg-neutral-300 py-3 pl-12 pr-4 text-sm text-brand-ink placeholder:text-neutral-700"
+        className="w-full rounded-xl border border-transparent bg-[#EAEAE7] py-3 pl-12 pr-4 text-sm text-brand-ink placeholder:text-neutral-600 transition focus:border-[#43815E] focus:outline-none focus:ring-2 focus:ring-[#43815E]/20"
         {...props}
       />
     </div>
@@ -36,20 +38,23 @@ const sociais = [
 ];
 
 function Login() {
-  const [modo, setModo] = useState("cadastro"); // "cadastro" | "login"
+  const [modo, setModo] = useState("cadastro");
   const [erro, setErro] = useState("");
   const [aviso, setAviso] = useState("");
   const [enviando, setEnviando] = useState(false);
+
   const { usuario, entrar, cadastrar } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
+
   const destino = location.state?.from ?? "/perfil";
   const cadastro = modo === "cadastro";
 
   usePageTitle(cadastro ? "Criar conta" : "Entrar");
 
-  // Quem já está logado não precisa ver esta tela.
-  if (usuario && !enviando) return <Navigate to={destino} replace />;
+  if (usuario && !enviando) {
+    return <Navigate to={destino} replace />;
+  }
 
   function trocarModo() {
     setModo(cadastro ? "login" : "cadastro");
@@ -60,7 +65,9 @@ function Login() {
   async function enviar(evento) {
     evento.preventDefault();
 
-    const dados = Object.fromEntries(new FormData(evento.currentTarget));
+    const dados = Object.fromEntries(
+      new FormData(evento.currentTarget)
+    );
 
     setEnviando(true);
     setErro("");
@@ -72,9 +79,11 @@ function Login() {
 
         if (resultado?.precisaConfirmarEmail) {
           setModo("login");
+
           setAviso(
             "Conta criada! Verifique sua caixa de entrada e confirme seu e-mail antes de entrar."
           );
+
           setEnviando(false);
           return;
         }
@@ -90,83 +99,152 @@ function Login() {
   }
 
   return (
-    <div className="px-4 py-8 sm:py-12">
-      <Link to="/" className="mx-auto mb-4 flex w-full max-w-6xl items-center gap-2 text-sm font-semibold text-black hover:underline">
-        <ArrowLeftIcon className="size-4" /> Voltar ao início
-      </Link>
+    <div className="relative flex min-h-screen w-full items-center overflow-hidden px-4 py-8 sm:px-6 lg:px-8">
 
-      <div className="mx-90 flex max-w-4xl flex-col overflow-hidden rounded-3xl py bg-white shadow-xl md:min-h-[34rem] md:flex-row">
-        <div
-          className="relative flex flex-col items-center justify-center bg-brand-forest bg-cover bg-center px-8 py-10 text-center text-white md:w-2/5"
-          style={{
-            Image:
-              "linear-gradient(rgba(10, 35, 25, 0.72), rgba(10, 35, 25, 0.82)), url('/public/ilha_rochosa.png')",
-          }}
+      {/* Conteúdo principal */}
+      <div className="relative z-10 mx-auto w-full max-w-[1600px]">
+
+        {/* Voltar ao início */}
+        <Link
+          to="/"
+          className="mb-5 flex w-fit items-center gap-2 text-sm font-semibold text-[#203F32] transition hover:text-[#43815E]"
         >
-          <h2 className="font-serif-heading text-3xl leading-snug">
-            {cadastro ? "Novo por aqui?" : "Bem-vindo de volta!"}
-          </h2>
-          <button
-            type="button"
-            onClick={trocarModo}
-            className="mt-6 w-44 rounded-xl border-2 border-white bg-brand-forest py-3 text-sm font-bold hover:bg-gray-600"
-          >
-            {cadastro ? "Login" : "Criar conta"}
-          </button>
-          <p className="mt-5 max-w-56 text-sm leading-relaxed text-white/85">
-            {cadastro
-              ? "É um prazer ter você novamente conosco. Seja muito bem-vindo ao nosso site!"
-              : "Crie sua conta para doar, participar de campanhas e fazer denúncias."}
-          </p>
-        </div>
+          <ArrowLeftIcon className="size-4" />
+          Voltar ao início
+        </Link>
 
-        <div className="flex flex-1 flex-col justify-center px-6 py-10 sm:px-14">
-          <h1 className="text-center font-serif-heading text-3xl text-brand-dark">
-            {cadastro ? "Crie a sua conta" : "Entre na sua conta"}
-          </h1>
-          <p className="mt-2 text-center text-sm text-neutral-600">
-            {cadastro ? "Não tem uma conta?" : "Use seu e-mail e senha"}
-          </p>
+        {/* Cartão de autenticação */}
+        <div className="flex w-full flex-col overflow-hidden rounded-3xl bg-white shadow-xl lg:min-h-[680px] lg:flex-row xl:w-[calc(100%-300px)] 2xl:min-h-[720px]">
 
-          <div className="mt-5 flex justify-center gap-5">
-            {sociais.map(({ nome, icon: Icon }) => (
-              <button
-                key={nome}
-                type="button"
-                aria-label={`Continuar com ${nome}`}
-                onClick={() => setAviso("Entrar com redes sociais estará disponível em breve.")}
-                className="flex size-10 items-center justify-center rounded-full bg-black text-white hover:bg-neutral-700"
-              >
-                <Icon className="size-5" />
-              </button>
-            ))}
-          </div>
-          {aviso && <p role="status" className="mt-3 text-center text-xs text-neutral-700">{aviso}</p>}
+          {/* Painel verde */}
+          <div className="flex flex-col items-center justify-center bg-[#375333] px-8 py-12 text-center text-white lg:w-[38%] lg:shrink-0 lg:px-6">
 
-          {/* key força o formulário a limpar quando troca entre cadastro e login */}
-          <form key={modo} onSubmit={enviar} className="mx-auto mt-6 w-full max-w-sm space-y-4">
-            {cadastro && <IconInput icon={UserIcon} id="nome" label="Nome" required maxLength={100} autoComplete="name" />}
-            <IconInput icon={MailIcon} id="email" type="email" label="Email" required maxLength={150} autoComplete="email" />
-            <IconInput
-              icon={LockIcon}
-              id="senha"
-              type="password"
-              label="Senha"
-              required
-              minLength={6}
-              autoComplete={cadastro ? "new-password" : "current-password"}
-            />
-            <ErroForm>{erro}</ErroForm>
+            <h2 className="font-serif-heading text-3xl leading-snug sm:text-4xl">
+              {cadastro ? "Novo por aqui?" : "Bem-vindo de volta!"}
+            </h2>
+
             <button
-              type="submit"
-              disabled={enviando}
-              className="w-full rounded-lg bg-brand-deep py-3 text-sm font-bold text-white hover:bg-brand-dark disabled:opacity-50"
+              type="button"
+              onClick={trocarModo}
+              className="mt-6 w-44 rounded-xl border-2 border-white bg-transparent py-3 text-wrap font-bold transition-colors hover:bg-white/10"
             >
-              {enviando ? "Aguarde…" : cadastro ? "Criar conta" : "Entrar"}
+              {cadastro ? "Login" : "Criar conta"}
             </button>
-          </form>
+
+            <p className="mt-5 max-w-60 text-wrap leading-relaxed text-white/85">
+              {cadastro
+                ? "É um prazer ter você novamente conosco. Seja muito bem-vindo ao nosso site!"
+                : "Crie sua conta para doar, participar de campanhas e fazer denúncias."}
+            </p>
+
+          </div>
+
+          {/* Formulário */}
+          <div className="flex flex-1 flex-col justify-center bg-[#FFFEFC] px-6 py-12 sm:px-12 xl:pr-32 2xl:pr-40">
+
+            <h1 className="text-center font-serif-heading text-3xl text-[#203F32] sm:text-4xl">
+              {cadastro ? "Crie a sua conta" : "Entre na sua conta"}
+            </h1>
+
+            <p className="mt-2 text-center text-sm text-neutral-600">
+              {cadastro
+                ? "Não tem uma conta?"
+                : "Use seu e-mail e senha"}
+            </p>
+
+            {/* Redes sociais */}
+            <div className="mt-6 flex justify-center gap-5">
+              {sociais.map(({ nome, icon: Icon }) => (
+                <button
+                  key={nome}
+                  type="button"
+                  aria-label={`Continuar com ${nome}`}
+                  onClick={() =>
+                    setAviso(
+                      "Entrar com redes sociais estará disponível em breve."
+                    )
+                  }
+                  className="flex size-10 items-center justify-center rounded-full bg-black text-white transition hover:bg-[#315B46]"
+                >
+                  <Icon className="size-5" />
+                </button>
+              ))}
+            </div>
+
+            {aviso && (
+              <p
+                role="status"
+                className="mt-3 text-center text-xs text-neutral-700"
+              >
+                {aviso}
+              </p>
+            )}
+
+            {/* Formulário de autenticação */}
+            <form
+              key={modo}
+              onSubmit={enviar}
+              className="mx-auto mt-7 w-full max-w-md space-y-4"
+            >
+              {cadastro && (
+                <IconInput
+                  icon={UserIcon}
+                  id="nome"
+                  label="Nome"
+                  required
+                  maxLength={100}
+                  autoComplete="name"
+                />
+              )}
+
+              <IconInput
+                icon={MailIcon}
+                id="email"
+                type="email"
+                label="Email"
+                required
+                maxLength={150}
+                autoComplete="email"
+              />
+
+              <IconInput
+                icon={LockIcon}
+                id="senha"
+                type="password"
+                label="Senha"
+                required
+                minLength={6}
+                autoComplete={
+                  cadastro ? "new-password" : "current-password"
+                }
+              />
+
+              <ErroForm>{erro}</ErroForm>
+
+              <button
+                type="submit"
+                disabled={enviando}
+                className="w-full rounded-xl bg-[#315B46] py-3 text-sm font-bold text-white transition-colors hover:bg-[#203F32] disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                {enviando
+                  ? "Aguarde…"
+                  : cadastro
+                    ? "Criar conta"
+                    : "Entrar"}
+              </button>
+            </form>
+
+          </div>
         </div>
       </div>
+
+      {/* Paisagem no canto inferior direito */}
+      <img
+        src="/ilha_rochosa.png"
+        alt="Paisagem com vegetação e samambaias sobre rochas"
+        className="pointer-events-none absolute bottom-[-20px] right-[-20px] z-20 hidden h-[90vh] max-h-[950px] w-[min(55vw,850px)] select-none object-contain object-right-bottom xl:block"
+      />
+
     </div>
   );
 }

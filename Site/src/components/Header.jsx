@@ -9,6 +9,7 @@ import { useAuth } from "../context/useAuth";
 const links = [
   { label: "Início", to: "/" },
   { label: "Projetos", to: "/projetos" },
+  { label: "Campanhas", to: "/campanhas" },
   { label: "Denúncias", to: "/denuncia" },
 ];
 
