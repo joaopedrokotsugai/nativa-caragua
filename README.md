@@ -11,4 +11,6 @@ Para rodar o site, entre na pasta `Site` (é lá que fica o `package.json`):
 cd Site
 npm install
 npm run dev
+
+crie um arquivo intitulado ".env", e prossiga seguindo o passo a passo do ".env.example"
 ```
