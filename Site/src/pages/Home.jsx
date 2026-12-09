@@ -107,10 +107,10 @@ function Home() {
               </p>
 
               <Link
-                to="/projetos"
+                to="/problemas"
                 className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-full bg-[#174b37] px-6 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#286449]"
               >
-                Conhecer os projetos
+                Conhecer os problemas
                 <ArrowRightIcon className="size-4" />
               </Link>
             </div>

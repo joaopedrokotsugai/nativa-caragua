@@ -32,7 +32,6 @@ function Footer() {
             <ul className="space-y-3">
               <li><Link to="/denuncia" className="text-sm text-white/80 hover:text-[#d9e9b6]">Fazer uma denúncia</Link></li>
               <li><Link to="/doacao" className="text-sm text-white/80 hover:text-[#d9e9b6]">Apoiar um projeto</Link></li>
-              <li><Link to="/contato" className="text-sm text-white/80 hover:text-[#d9e9b6]">Contato</Link></li>
               {legal.map((item) => <li key={item.to}><Link to={item.to} className="text-sm text-white/80 hover:text-[#d9e9b6]">{item.label}</Link></li>)}
             </ul>
           </nav>
@@ -41,6 +40,7 @@ function Footer() {
             <ul className="space-y-3 text-sm text-white/80">
               <li className="flex items-start gap-2"><MailIcon className="mt-0.5 size-4 shrink-0" /><a href="mailto:contato@nativacaragua.org.br" className="break-all hover:text-[#d9e9b6]">contato@nativacaragua.org.br</a></li>
               <li className="flex items-center gap-2"><PinIcon className="size-4 shrink-0" /> Caraguatatuba, SP</li>
+              <li><Link to="/contato" className="text-sm text-white/80 hover:text-[#d9e9b6]">Fale conosco</Link></li>
             </ul>
             <Link to="/" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#d9e9b6] hover:text-white">Voltar ao início <ArrowRightIcon className="size-4 -rotate-90" /></Link>
           </div>
