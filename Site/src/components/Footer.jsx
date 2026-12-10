@@ -38,7 +38,7 @@ function Footer() {
           <div>
             <h2 className="mb-4 text-xs font-bold tracking-[2px] text-[#d9e9b6]">FALE CONOSCO</h2>
             <ul className="space-y-3 text-sm text-white/80">
-              <li className="flex items-start gap-2"><MailIcon className="mt-0.5 size-4 shrink-0" /><a href="mailto:contato@nativacaragua.org.br" className="break-all hover:text-[#d9e9b6]">contato@nativacaragua.org.br</a></li>
+              <li className="flex items-start gap-2"><MailIcon className="mt-0.5 size-4 shrink-0" /><a href="mailto:contatonativacaragua@gmail.com" className="break-all hover:text-[#d9e9b6]">contatonativacaragua@gmail.com</a></li>
               <li className="flex items-center gap-2"><PinIcon className="size-4 shrink-0" /> Caraguatatuba, SP</li>
               <li><Link to="/contato" className="text-sm text-white/80 hover:text-[#d9e9b6]">Fale conosco</Link></li>
             </ul>

@@ -1,11 +1,19 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { AuthContext } from "./auth-context";
+
 import {
   cadastrarUsuario,
   loginUsuario,
   logoutUsuario,
+  atualizarNomeUsuario,
+  atualizarFotoPerfil,
+  validarUsername,
+  verificarUsernameDisponivel,
+  atualizarUsernameUsuario,
+  excluirContaUsuario,
 } from "../services/authService";
+
 import { supabase } from "../lib/supabaseClient";
 
 function AuthProvider({ children }) {
@@ -20,7 +28,7 @@ function AuthProvider({ children }) {
   const carregarDadosPerfil = useCallback(async (user) => {
     const { data: perfil, error: erroPerfil } = await supabase
       .from("usuarios")
-      .select("id, nome, data_criacao")
+      .select("id, nome, username, avatar_url, data_criacao")
       .eq("id", user.id)
       .single();
 
@@ -110,6 +118,8 @@ function AuthProvider({ children }) {
     return {
       id: perfil.id,
       nome: perfil.nome,
+      username: perfil.username,
+      avatar_url: perfil.avatar_url,
       email: user.email,
       criadoEm: perfil.data_criacao,
 
@@ -269,6 +279,33 @@ function AuthProvider({ children }) {
 
       atualizar,
 
+      // Validar nome de usuário.
+      validarUsername,
+
+      // Verificar disponibilidade.
+      verificarUsernameDisponivel,
+
+      // Atualizar nome de usuário.
+      async atualizarUsername(username) {
+        const novoUsername = await atualizarUsernameUsuario(username);
+        await atualizar();
+        return novoUsername;
+      },
+
+      // Atualizar nome de exibição.
+      async atualizarNome(nome) {
+        const novoNome = await atualizarNomeUsuario(nome);
+        await atualizar();
+        return novoNome;
+      },
+
+      // Atualizar foto.
+      async atualizarFoto(arquivo) {
+        const avatarUrl = await atualizarFotoPerfil(arquivo);
+        await atualizar();
+        return avatarUrl;
+      },
+
       async entrar(dados) {
         return await loginUsuario(dados.email, dados.senha);
       },
@@ -291,9 +328,12 @@ function AuthProvider({ children }) {
       },
 
       async excluirConta() {
-        throw new Error(
-          "A exclusão de conta ainda precisa ser implementada no servidor."
-        );
+        await excluirContaUsuario();
+
+        setAuthUser(null);
+        setUsuario(null);
+        setErroPerfil("");
+        setCarregandoPerfil(false);
       },
     }),
     [

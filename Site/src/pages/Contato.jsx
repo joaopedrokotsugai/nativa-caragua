@@ -3,7 +3,7 @@ import Button from "../components/Button";
 import { MailIcon, PinIcon } from "../components/Icons";
 import { usePageTitle } from "../lib/usePageTitle";
 
-const EMAIL = "contato@nativacaragua.org.br";
+const EMAIL = "contatonativacaragua@gmail.com";
 
 function Contato() {
   usePageTitle("Contato");
@@ -27,7 +27,7 @@ function Contato() {
             </li>
           </ul>
 
-          <Button href={`mailto:${EMAIL}`} variant="deep" className="mt-8">
+          <Button href="https://mail.google.com/mail/u/0/#inbox" variant="deep" className="mt-8">
             Enviar um e-mail
           </Button>
         </div>

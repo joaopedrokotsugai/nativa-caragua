@@ -278,7 +278,7 @@ function Denuncia() {
                   </label>
 
                   <p className="mt-4 text-[11px] text-[#777D73]">
-                    Evite colocar uma imagem que identifiquem pessoas
+                    Evite enviar imagens que identifiquem pessoas
                     Limite de {TAMANHO_MAX_MB} MB.
                   </p>
 

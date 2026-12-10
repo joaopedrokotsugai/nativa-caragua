@@ -1,18 +1,26 @@
 
 import { useState } from "react";
-import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
+import {
+  Link,
+  Navigate,
+  useLocation,
+  useNavigate,
+  useSearchParams,
+} from "react-router-dom";
+
 import { ErroForm } from "../components/Feedback";
+
 import {
   ArrowLeftIcon,
   GoogleIcon,
-  InstagramIcon,
   LockIcon,
   MailIcon,
   UserIcon,
-  WhatsappIcon,
 } from "../components/Icons";
+
 import { useAuth } from "../context/useAuth";
 import { usePageTitle } from "../lib/usePageTitle";
+import { loginGoogle } from "../services/authService";
 
 function IconInput({ icon: Icon, id, label, ...props }) {
   return (
@@ -31,12 +39,6 @@ function IconInput({ icon: Icon, id, label, ...props }) {
   );
 }
 
-const sociais = [
-  { nome: "Instagram", icon: InstagramIcon },
-  { nome: "Google", icon: GoogleIcon },
-  { nome: "WhatsApp", icon: WhatsappIcon },
-];
-
 function Login() {
   const [modo, setModo] = useState("cadastro");
   const [erro, setErro] = useState("");
@@ -44,10 +46,25 @@ function Login() {
   const [enviando, setEnviando] = useState(false);
 
   const { usuario, entrar, cadastrar } = useAuth();
+
   const navigate = useNavigate();
   const location = useLocation();
+  const [searchParams] = useSearchParams();
 
-  const destino = location.state?.from ?? "/perfil";
+  const destinoSolicitado =
+    searchParams.get("returnTo") ||
+    location.state?.from?.pathname ||
+    location.state?.from ||
+    "/perfil";
+
+  // Impede redirecionamentos para sites externos.
+  const destino =
+    typeof destinoSolicitado === "string" &&
+    destinoSolicitado.startsWith("/") &&
+    !destinoSolicitado.startsWith("//")
+      ? destinoSolicitado
+      : "/perfil";
+
   const cadastro = modo === "cadastro";
 
   usePageTitle(cadastro ? "Criar conta" : "Entrar");
@@ -92,6 +109,19 @@ function Login() {
       }
 
       navigate(destino, { replace: true });
+    } catch (e) {
+      setErro(e.message);
+      setEnviando(false);
+    }
+  }
+
+  async function entrarComGoogle() {
+    setEnviando(true);
+    setErro("");
+    setAviso("");
+
+    try {
+      await loginGoogle(destino);
     } catch (e) {
       setErro(e.message);
       setEnviando(false);
@@ -152,23 +182,36 @@ function Login() {
                 : "Use seu e-mail e senha"}
             </p>
 
-            {/* Redes sociais */}
-            <div className="mt-6 flex justify-center gap-5">
-              {sociais.map(({ nome, icon: Icon }) => (
-                <button
-                  key={nome}
-                  type="button"
-                  aria-label={`Continuar com ${nome}`}
-                  onClick={() =>
-                    setAviso(
-                      "Entrar com redes sociais estará disponível em breve."
-                    )
-                  }
-                  className="flex size-10 items-center justify-center rounded-full bg-black text-white transition hover:bg-[#315B46]"
-                >
-                  <Icon className="size-5" />
-                </button>
-              ))}
+            {/* Login com Google */}
+            <div className="mx-auto mt-7 w-full max-w-md">
+
+              {/* Separador */}
+              <div className="flex items-center gap-4">
+                <div className="h-px flex-1 bg-neutral-200" />
+
+                <span className="text-xs font-medium tracking-widest text-neutral-400">
+                  OU
+                </span>
+
+                <div className="h-px flex-1 bg-neutral-200" />
+              </div>
+
+              {/* Botão Google */}
+              <button
+                type="button"
+                onClick={entrarComGoogle}
+                disabled={enviando}
+                className="mt-5 flex w-full items-center justify-center gap-3 rounded-xl border border-[#E5E5E5] bg-white px-5 py-3 text-sm font-medium text-[#3C4043] shadow-sm transition hover:bg-[#F8F9FA] hover:shadow-md disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                <GoogleIcon className="size-5 shrink-0" />
+
+                <span>
+                  {enviando
+                    ? "Aguarde..."
+                    : "Continuar com Google"}
+                </span>
+              </button>
+
             </div>
 
             {aviso && (

@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import Container from "../components/Container";
 import { ArrowRightIcon, CheckIcon } from "../components/Icons";
 import { usePageTitle } from "../lib/usePageTitle";
+import DadosResiduos from "../components/DadosResiduos";
 
 const ecossistemas = [
   {
@@ -303,6 +304,9 @@ function Home() {
 
         </Container>
       </section>
+
+
+<DadosResiduos />
 
       {/* FORMAS DE PARTICIPAR */}
       <section

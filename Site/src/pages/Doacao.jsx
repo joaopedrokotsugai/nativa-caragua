@@ -274,17 +274,7 @@ function Doacao() {
         )}
 
         <div className="mt-4 grid gap-4 text-sm font-bold text-brand-ink lg:grid-cols-2">
-          <ul className="space-y-1 font-serif-heading">
-            <li className="flex items-center gap-2">
-              <ShieldIcon className="size-4" /> Doação segura
-            </li>
-            <li className="flex items-center gap-2">
-              <EyeIcon className="size-4" /> Transparência
-            </li>
-          </ul>
-          <p className="font-serif-heading text-brand-forest lg:text-center">
-            Obrigado por apoiar e contribuir para essa causa!
-          </p>
+
         </div>
       </Container>
     </section>
