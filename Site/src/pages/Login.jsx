@@ -242,7 +242,7 @@ function Login() {
       <img
         src="/ilha_rochosa.png"
         alt="Paisagem com vegetação e samambaias sobre rochas"
-        className="pointer-events-none absolute bottom-[-20px] right-[-20px] z-20 hidden h-[90vh] max-h-[950px] w-[min(55vw,850px)] select-none object-contain object-right-bottom xl:block"
+        className="pointer-events-none absolute bottom-[-20px] right-[-20px] z-20 hidden h-[90vh] max-h-[950px] w-[min(37vw,850px)] select-none object-contain object-right-bottom xl:block"
       />
 
     </div>
