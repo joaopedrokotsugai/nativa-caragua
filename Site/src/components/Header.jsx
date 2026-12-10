@@ -20,13 +20,14 @@ function Header() {
   const close = () => setOpen(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[#eeeee5] bg-[#fafaf5] text-[#174b37]">
-      <Container className="flex h-[80px] max-w-[1360px] items-center justify-between">
+    <header className="sticky top-0 z-50 w-full border-b border-[#eeeee5] bg-[#fafaf5] text-[#174b37]">
+
+      <Container className="flex h-[72px] w-full max-w-[1360px] items-center justify-between sm:h-[80px]">
 
         {/* Logo à esquerda */}
         <Logo className="shrink-0" />
 
-        {/* Grupo de navegação à direita */}
+        {/* Navegação desktop */}
         <div className="hidden items-center gap-8 md:flex">
 
           <nav
@@ -65,6 +66,7 @@ function Header() {
 
           {/* Conta e contribuição */}
           <div className="flex items-center gap-5">
+
             <Link
               to={user ? "/perfil" : "/login"}
               className="inline-flex items-center gap-2 text-[13px] text-[#626b63] transition-colors hover:text-[#174b37]"
@@ -80,14 +82,14 @@ function Header() {
               Quero contribuir
               <ArrowRightIcon className="size-3" />
             </Link>
-          </div>
 
+          </div>
         </div>
 
         {/* Menu mobile */}
         <button
           type="button"
-          className="flex size-11 items-center justify-center rounded-full transition-colors hover:bg-[#eaf0e5] md:hidden"
+          className="flex size-11 shrink-0 items-center justify-center rounded-full transition-colors hover:bg-[#eaf0e5] md:hidden"
           aria-label={open ? "Fechar menu" : "Abrir menu"}
           aria-expanded={open}
           aria-controls="menu-mobile"
@@ -99,15 +101,16 @@ function Header() {
             <MenuIcon className="size-6" />
           )}
         </button>
+
       </Container>
 
       {open && (
         <nav
           id="menu-mobile"
           aria-label="Navegação móvel"
-          className="border-t border-[#eeeee5] bg-[#fafaf5] px-5 pb-6 md:hidden"
+          className="w-full border-t border-[#eeeee5] bg-[#fafaf5] pb-5 md:hidden"
         >
-          <Container className="space-y-1 py-4">
+          <Container className="w-full space-y-1 py-4">
 
             {links.map((item) => (
               <NavLink
@@ -148,6 +151,7 @@ function Header() {
           </Container>
         </nav>
       )}
+
     </header>
   );
 }
