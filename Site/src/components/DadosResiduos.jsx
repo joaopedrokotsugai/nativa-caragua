@@ -1,3 +1,4 @@
+
 import { Link } from "react-router-dom";
 
 const geracaoResiduos = [
@@ -17,22 +18,18 @@ const formatar = (valor, casas = 1) =>
 function GraficoBarras() {
   const escalaMaxima = 140;
   const alturaGrafico = 120;
-
   const marcacoes = [120, 80, 40, 0];
 
   return (
     <div className="mt-8">
       <div className="relative h-[180px]">
-        {/* Linhas de referência */}
-
         <div className="absolute left-0 right-0 top-0 h-[120px]">
           {marcacoes.map((valor) => (
             <div
               key={valor}
               className="absolute right-0 flex w-full items-center"
               style={{
-                top: `${((escalaMaxima - valor) / escalaMaxima) *
-                  alturaGrafico}px`,
+                top: `${((escalaMaxima - valor) / escalaMaxima) * alturaGrafico}px`,
               }}
             >
               <span className="w-10 shrink-0 text-[10px] text-[#929990]">
@@ -44,8 +41,6 @@ function GraficoBarras() {
           ))}
         </div>
 
-        {/* Barras */}
-
         <div className="absolute bottom-[27px] left-10 right-1 flex h-[120px] items-end justify-around">
           {geracaoResiduos.map((item) => (
             <div
@@ -55,17 +50,13 @@ function GraficoBarras() {
               <div
                 className="w-[27px] rounded-t-md bg-[#176448] transition-all duration-300 hover:bg-[#a9cd42]"
                 style={{
-                  height: `${
-                    (item.valor / escalaMaxima) * alturaGrafico
-                  }px`,
+                  height: `${(item.valor / escalaMaxima) * alturaGrafico}px`,
                 }}
                 title={`${formatar(item.valor)} toneladas por dia`}
               />
             </div>
           ))}
         </div>
-
-        {/* Anos */}
 
         <div className="absolute bottom-0 left-10 right-1 flex justify-around">
           {geracaoResiduos.map((item) => (
@@ -103,7 +94,6 @@ function GraficoRosca({
   const fatias = itens.map((item) => {
     const porcentagem = (item.valor / total) * 100;
     const fim = inicio + porcentagem;
-
     const fatia = `${item.cor} ${inicio}% ${fim}%`;
 
     inicio = fim;
@@ -198,19 +188,6 @@ function CartaoInformativo({
 }
 
 export default function DadosResiduos() {
-  const coletaDomiciliar = [
-    {
-      nome: "População atendida",
-      valor: 99.4,
-      cor: "#14563f",
-    },
-    {
-      nome: "Sem atendimento",
-      valor: 0.6,
-      cor: "#c9e84e",
-    },
-  ];
-
   const recuperacaoResiduos = [
     {
       nome: "Materiais recuperados",
@@ -364,30 +341,56 @@ export default function DadosResiduos() {
           </p>
         </div>
 
-        {/* Gráficos de rosca */}
+        {/* Indicadores ambientais */}
 
         <div className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-2">
 
-          <div className="rounded-2xl bg-white p-6 shadow-sm">
-            <p className="text-[10px] text-[#929990]">
-              SINISA 2024
-            </p>
+          {/* Descarte irregular */}
 
-            <h3 className="mb-6 mt-1 text-base font-bold text-[#29372e]">
-              Cobertura da coleta domiciliar
-            </h3>
+          <div className="flex flex-col justify-between rounded-2xl bg-white p-6 shadow-sm">
+            <div>
+              <p className="text-[10px] font-semibold uppercase tracking-wider text-[#929990]">
+                Prefeitura de Caraguatatuba · 2024
+              </p>
 
-            <GraficoRosca
-              itens={coletaDomiciliar}
-              valorCentral="99,4%"
-              legendaCentral="da população atendida"
-            />
+              <h3 className="mb-5 mt-1 text-base font-bold text-[#29372e]">
+                O impacto do descarte irregular
+              </h3>
 
-            <p className="mt-5 text-[10px] leading-relaxed text-[#929990]">
-              Apesar da cobertura geral elevada, a diferença entre
-              a área urbana (100%) e a rural (60%) merece atenção.
-            </p>
+              <div className="rounded-xl bg-[#f5f6ef] p-5">
+                <p className="text-4xl font-bold tracking-tight text-[#1e6849] sm:text-5xl">
+                  90–120
+                </p>
+
+                <p className="mt-1 text-sm font-semibold text-[#29372e]">
+                  toneladas por semana
+                </p>
+
+                <p className="mt-3 text-xs leading-relaxed text-[#768078]">
+                  Volume de resíduos descartados irregularmente
+                  em vias e terrenos do município e retirados
+                  pelas equipes de limpeza urbana.
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-5 flex items-center justify-between gap-3 border-t border-[#edf0e9] pt-4">
+              <span className="text-[10px] leading-relaxed text-[#929990]">
+                Dado divulgado em junho de 2024.
+              </span>
+
+              <a
+                href="https://www.caraguatatuba.sp.gov.br/pmc/2024/06/prefeitura-intensifica-fiscalizacao-para-combater-descarte-irregular-de-residuos-e-disponibiliza-156-para-denuncias/"
+                target="_blank"
+                rel="noreferrer"
+                className="shrink-0 text-[11px] font-bold text-[#39734e] transition hover:text-[#203c30]"
+              >
+                Consultar fonte
+              </a>
+            </div>
           </div>
+
+          {/* Recuperação de recicláveis */}
 
           <div className="rounded-2xl bg-white p-6 shadow-sm">
             <p className="text-[10px] text-[#929990]">
@@ -486,7 +489,7 @@ export default function DadosResiduos() {
             </a>
 
             <a
-              href="https://www.caraguatatuba.sp.gov.br/pmc/2026/09/mulher-e-flagrada-jogando-lixo-em-bueiro-e-prefeitura-alerta-para-problema-de-descarte-irregular-em-caraguatatuba/"
+              href="https://www.caraguatatuba.sp.gov.br/pmc/2024/06/prefeitura-intensifica-fiscalizacao-para-combater-descarte-irregular-de-residuos-e-disponibiliza-156-para-denuncias/"
               target="_blank"
               rel="noreferrer"
               className="transition hover:text-[#1e6849]"
@@ -518,7 +521,9 @@ export default function DadosResiduos() {
             Os indicadores possuem períodos de referência diferentes.
             Cada informação apresenta seu respectivo ano ou intervalo
             de referência. O aumento de 14,3% foi calculado a partir
-            dos valores de 2020 e 2024.
+            dos valores de 2020 e 2024. O volume de descarte irregular
+            corresponde a uma estimativa divulgada pela Prefeitura
+            em junho de 2024.
           </p>
         </div>
 
